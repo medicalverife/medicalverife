@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Helsi.me | Перегляд документа</title>
+    <style>
+        body { font-family: -apple-system, system-ui, sans-serif; background-color: #f2f4f6; margin: 0; padding: 0; }
+        
+        /* Мобільна шапка */
+        .header { background: #fff; padding: 12px 20px; border-bottom: 2px solid #ef4444; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; }
+        .logo-text { color: #ef4444; font-weight: 800; font-size: 20px; text-decoration: none; }
+        
+        .main-container { padding: 16px; max-width: 500px; margin: 0 auto; }
+        
+        /* Картка документа */
+        .doc-card { background: white; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); overflow: hidden; }
+        .doc-status-line { background: #004a99; color: white; padding: 8px 15px; font-size: 12px; font-weight: bold; display: flex; justify-content: space-between; }
+        
+        .doc-body { padding: 20px; }
+        .doc-header-info { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+        .coat-of-arms { width: 30px; }
+        .doc-type { font-size: 14px; font-weight: 700; color: #333; }
+
+        .data-block { margin-bottom: 18px; }
+        .label { font-size: 11px; color: #8898aa; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; display: block; }
+        .value { font-size: 15px; color: #172b4d; font-weight: 600; line-height: 1.4; }
+        
+        .diagnosis-tag { background: #fef1f1; border-left: 3px solid #ef4444; padding: 10px; border-radius: 4px; font-size: 14px; }
+
+        .btn-download { width: 100%; background: #172b4d; color: white; border: none; padding: 14px; border-radius: 8px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 20px; }
+
+        /* Спеціальний стиль для ДРУКУ (PDF-версія) */
+        #pdf-form { display: none; }
+
+        @media print {
+            body { background: white; }
+            .header, .main-container, .btn-download { display: none !important; }
+            #pdf-form { display: block !important; padding: 0; }
+            .print-page { width: 100%; font-family: "Times New Roman", Times, serif; color: #000; }
+            .print-header { text-align: center; border-bottom: 2px solid #000; margin-bottom: 20px; padding-bottom: 10px; }
+            .print-table { width: 100%; border-collapse: collapse; }
+            .print-table td { border: 1px solid #000; padding: 10px; vertical-align: top; }
+            .stamp { width: 120px; height: 120px; border: 3px double #000080; border-radius: 50%; display: inline-block; text-align: center; color: #000080; font-size: 10px; padding-top: 25px; opacity: 0.7; transform: rotate(-10deg); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <a href="#" class="logo-text">Helsi</a>
+    <div style="font-size: 12px; font-weight: 600;">Особистий кабінет</div>
+</div>
+
+<div class="main-container">
+    <div class="doc-card">
+        <div class="doc-status-line">
+            <span>ЕЛЕКТРОННЕ НАПРАВЛЕННЯ</span>
+            <span>ДІЙСНЕ</span>
+        </div>
+        
+        <div class="doc-body">
+            <div class="doc-header-info">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Lesser_Coat_of_Arms_of_Ukraine.svg/1200px-Lesser_Coat_of_Arms_of_Ukraine.svg.png" class="coat-of-arms" alt="Герб">
+                <div>
+                    <div class="doc-type">Витяг з реєстру ЕСОЗ</div>
+                    <div style="font-size: 11px; color: #666;">ID: MOZ-UAK-00395-U24UI0</div>
+                </div>
+            </div>
+
+            <div class="data-block">
+                <span class="label">Пацієнт</span>
+                <span class="value">Аврахов Максим Олександрович</span>
+                <div style="font-size: 13px; color: #555;">27.03.1987 р.н. (38 р.)</div>
+            </div>
+
+            <div class="data-block">
+                <span class="label">Призначення</span>
+                <span class="value">Проходження термінового стаціонарного обстеження та подальшого огляду гарнізонною ВЛК</span>
+            </div>
+
+            <div class="data-block">
+                <span class="label">Заклад призначення</span>
+                <span class="value" style="color: #004a99;">КП «ДБКЛПД» ДОР</span>
+            </div>
+
+            <div class="data-block">
+                <span class="label">Діагноз (попередній)</span>
+                <div class="diagnosis-tag">
+                    <strong>F31.2, F43.1</strong> — БАР, поточний епізод тяжкої депресії з психотичними симптомами; ПТСР.
+                </div>
+            </div>
+
+            <div class="data-block">
+                <span class="label">Лікар</span>
+                <span class="value">Байцуренко Андрій Борисович</span>
+                <div style="font-size: 12px;">полковник м/с, Провідний лікар-психіатр</div>
+            </div>
+
+            <button class="btn-download" onclick="window.print()">
+
+            </button>
+        </div>
+    </div>
+</div>
+
+<div id="pdf-form">
+    <div class="print-page">
+        <div class="print-header">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Lesser_Coat_of_Arms_of_Ukraine.svg/1200px-Lesser_Coat_of_Arms_of_Ukraine.svg.png" width="40" alt="Герб"><br>
+            <strong>МІНІСТЕРСТВО ОХОРОНИ ЗДОРОВ'Я УКРАЇНИ</strong><br>
+            <span style="font-size: 12px;">Електронна система охорони здоров'я (ЕСОЗ)</span>
+            <h3>Електронне направлення № MOZ-UAK-00395-U24UI0</h3>
+        </div>
+
+        <table class="print-table">
+            <tr>
+                <td width="40%"><strong>Прізвище, ім'я, по батькові пацієнта</strong></td>
+                <td>Аврахов Максим Олександрович</td>
+            </tr>
+            <tr>
+                <td><strong>Дата народження</strong></td>
+                <td>27.03.1987</td>
+            </tr>
+            <tr>
+                <td><strong>Медична послуга</strong></td>
+                <td>Стаціонарне обстеження та медичний огляд гарнізонною військово-лікарською комісією (ВЛК)</td>
+            </tr>
+            <tr>
+                <td><strong>Пріоритет</strong></td>
+                <td>Ургентний (Cito!)</td>
+            </tr>
+            <tr>
+                <td><strong>Заклад, куди направлено пацієнта</strong></td>
+                <td>КП «Дніпропетровська Багатопрофільна Клінічна Лікарня з Надання Психіатричної Допомоги» ДОР</td>
+            </tr>
+            <tr>
+                <td><strong>Клінічне обґрунтування / Діагноз</strong></td>
+                <td>Тяжка депресія з психотичними симптомами, Біполярний афективний розлад (F31), ПТСР. Потребує експертного рішення щодо придатності.</td>
+            </tr>
+            <tr>
+                <td><strong>Джерело фінансування</strong></td>
+                <td>Програма медичних гарантій</td>
+            </tr>
+            <tr>
+                <td><strong>Лікар, що створив направлення</strong></td>
+                <td>Байцуренко Андрій Борисович (полковник м/с)</td>
+            </tr>
+            <tr>
+                <td><strong>Медичний заклад</strong></td>
+                <td>ВМКЦ Східного регіону (в/ч А4615)</td>
+            </tr>
+        </table>
+
+        <div style="margin-top: 50px; display: flex; justify-content: space-between;">
+            <div style="font-size: 12px;">
+                Сформовано: 12.02.2026<br>
+                Документ підписано кваліфікованим електронним підписом (КЕП)
+            </div>
+            <div class="stamp">
+                ВМКЦ СхР<br>
+                в/ч А4615<br>
+                ДЛЯ ДОКУМЕНТІВ
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
